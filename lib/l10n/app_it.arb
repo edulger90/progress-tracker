@@ -1,0 +1,9 @@
+{
+  "appTitle": "Tracciatore di progresso",
+  "loginButton": "Accedi",
+  "googleSignIn": "Accedi con Google",
+  "loginError": "Accesso fallito. Riprova.",
+  "warning": "Avviso",
+  "welcome": "Benvenuto!",
+  "defaultLanguage": "La lingua predefinita è l'inglese."
+}

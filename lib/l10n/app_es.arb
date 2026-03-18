@@ -1,0 +1,9 @@
+{
+  "appTitle": "Rastreador de progreso",
+  "loginButton": "Iniciar sesión",
+  "googleSignIn": "Iniciar sesión con Google",
+  "loginError": "Error de inicio de sesión. Inténtalo de nuevo.",
+  "warning": "Advertencia",
+  "welcome": "¡Bienvenido!",
+  "defaultLanguage": "El idioma predeterminado es inglés."
+}

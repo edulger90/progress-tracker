@@ -1,0 +1,9 @@
+{
+  "appTitle": "İlerleme Takipçisi",
+  "loginButton": "Giriş Yap",
+  "googleSignIn": "Google ile Giriş Yap",
+  "loginError": "Giriş başarısız. Lütfen tekrar deneyin.",
+  "warning": "Uyarı",
+  "welcome": "Hoşgeldiniz!",
+  "defaultLanguage": "Varsayılan dil İngilizce olarak ayarlandı."
+}

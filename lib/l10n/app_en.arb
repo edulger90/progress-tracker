@@ -1,0 +1,9 @@
+{
+  "appTitle": "Progress Tracker",
+  "loginButton": "Login",
+  "googleSignIn": "Sign in with Google",
+  "loginError": "Login failed. Please try again.",
+  "warning": "Warning",
+  "welcome": "Welcome!",
+  "defaultLanguage": "Default language is English."
+}

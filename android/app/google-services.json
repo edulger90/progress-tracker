@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "878610670727",
+    "project_id": "ptrainer-cd34f",
+    "storage_bucket": "ptrainer-cd34f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:878610670727:android:17cbd836a5fded65b58422",
+        "android_client_info": {
+          "package_name": "com.edHelper.progressTracker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "878610670727-l8j17lu7l9mhnfj3b5ee1897aov0t4dq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3ElD6kwThnXCblt7_M8vxb0pm5KQq3L4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "878610670727-l8j17lu7l9mhnfj3b5ee1897aov0t4dq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "878610670727-2r6dgjq97gcn06jpudvquk07j8o7burl.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.edHelper.progressTracker"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
