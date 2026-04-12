@@ -19,29 +19,22 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       final result = await _authService.signInWithGoogle();
       if (result == null && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context)?.loginError ?? 'Login failed.',
-            ),
-          ),
-        );
+        final l10n = AppLocalizations.of(context)!;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.loginError)));
       }
     } catch (e, st) {
       try {
         // ignore: avoid_print
-        debugPrint('Sign-in error: $e');
+        debugPrint('$e');
         // ignore: avoid_print
         debugPrint('$st');
       } catch (_) {}
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context)?.loginError ?? 'Login failed.',
-            ),
-            backgroundColor: Colors.red,
-          ),
+          SnackBar(content: Text(l10n.loginError), backgroundColor: Colors.red),
         );
       }
     } finally {
@@ -53,6 +46,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -88,7 +83,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               // App Title
               Text(
-                AppLocalizations.of(context)?.appTitle ?? 'Progress Tracker',
+                l10n.appTitle,
                 style: const TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
@@ -101,7 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               // Subtitle
               Text(
-                AppLocalizations.of(context)?.welcome ?? 'Welcome!',
+                l10n.welcome,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16,
@@ -147,8 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               const SizedBox(width: 12),
                               Text(
-                                AppLocalizations.of(context)?.googleSignIn ??
-                                    'Sign in with Google',
+                                l10n.googleSignIn,
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
@@ -164,8 +158,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               // Footer text
               Text(
-                AppLocalizations.of(context)?.defaultLanguage ??
-                    'Default language is English.',
+                l10n.languageFollowsDevice,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,

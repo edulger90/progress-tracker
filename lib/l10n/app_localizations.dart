@@ -5,9 +5,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
-import 'app_localizations_es.dart';
 import 'app_localizations_it.dart';
+import 'app_localizations_nl.dart';
 import 'app_localizations_tr.dart';
 
 // ignore_for_file: type=lint
@@ -93,9 +94,10 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
     Locale('en'),
-    Locale('es'),
     Locale('it'),
+    Locale('nl'),
     Locale('tr')
   ];
 
@@ -104,12 +106,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Progress Tracker'**
   String get appTitle;
-
-  /// No description provided for @loginButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Login'**
-  String get loginButton;
 
   /// No description provided for @googleSignIn.
   ///
@@ -123,23 +119,353 @@ abstract class AppLocalizations {
   /// **'Login failed. Please try again.'**
   String get loginError;
 
-  /// No description provided for @warning.
-  ///
-  /// In en, this message translates to:
-  /// **'Warning'**
-  String get warning;
-
   /// No description provided for @welcome.
   ///
   /// In en, this message translates to:
   /// **'Welcome!'**
   String get welcome;
 
-  /// No description provided for @defaultLanguage.
+  /// No description provided for @languageFollowsDevice.
   ///
   /// In en, this message translates to:
-  /// **'Default language is English.'**
-  String get defaultLanguage;
+  /// **'App language follows your device settings.'**
+  String get languageFollowsDevice;
+
+  /// No description provided for @languageSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageSettingsTitle;
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose language'**
+  String get chooseLanguage;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageTurkish.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkish'**
+  String get languageTurkish;
+
+  /// No description provided for @languageDutch.
+  ///
+  /// In en, this message translates to:
+  /// **'Dutch'**
+  String get languageDutch;
+
+  /// No description provided for @languageItalian.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian'**
+  String get languageItalian;
+
+  /// No description provided for @languageGerman.
+  ///
+  /// In en, this message translates to:
+  /// **'German'**
+  String get languageGerman;
+
+  /// No description provided for @languageUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Language updated.'**
+  String get languageUpdated;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get goals;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get streak;
+
+  /// No description provided for @streakDaysZero.
+  ///
+  /// In en, this message translates to:
+  /// **'0 days'**
+  String get streakDaysZero;
+
+  /// No description provided for @scheduleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Schedule'**
+  String get scheduleAdd;
+
+  /// No description provided for @scheduleFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Schedule'**
+  String get scheduleFormTitle;
+
+  /// No description provided for @scheduleNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule name'**
+  String get scheduleNameLabel;
+
+  /// No description provided for @scheduleNameRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule name is required.'**
+  String get scheduleNameRequiredError;
+
+  /// No description provided for @scheduleNameMaxLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Name can be at most 100 characters.'**
+  String get scheduleNameMaxLengthError;
+
+  /// No description provided for @schedulePackageTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Package type'**
+  String get schedulePackageTypeLabel;
+
+  /// No description provided for @schedulePackageDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get schedulePackageDaily;
+
+  /// No description provided for @schedulePackageMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get schedulePackageMonthly;
+
+  /// No description provided for @scheduleDaysCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of days'**
+  String get scheduleDaysCountLabel;
+
+  /// No description provided for @scheduleDaysCountRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid day count.'**
+  String get scheduleDaysCountRequiredError;
+
+  /// No description provided for @scheduleSlotsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Days and times'**
+  String get scheduleSlotsTitle;
+
+  /// No description provided for @scheduleAddSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Add day/time'**
+  String get scheduleAddSlot;
+
+  /// No description provided for @scheduleDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get scheduleDayLabel;
+
+  /// No description provided for @scheduleAtLeastOneSlotError.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one day/time.'**
+  String get scheduleAtLeastOneSlotError;
+
+  /// No description provided for @scheduleSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Schedule'**
+  String get scheduleSaveButton;
+
+  /// No description provided for @scheduleSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule saved successfully.'**
+  String get scheduleSaveSuccess;
+
+  /// No description provided for @scheduleSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Save failed: {error}'**
+  String scheduleSaveFailed(Object error);
+
+  /// No description provided for @weekdayMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get weekdayMonday;
+
+  /// No description provided for @weekdayTuesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get weekdayTuesday;
+
+  /// No description provided for @weekdayWednesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get weekdayWednesday;
+
+  /// No description provided for @weekdayThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get weekdayThursday;
+
+  /// No description provided for @weekdayFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get weekdayFriday;
+
+  /// No description provided for @weekdaySaturday.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get weekdaySaturday;
+
+  /// No description provided for @weekdaySunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get weekdaySunday;
+
+  /// No description provided for @scheduleComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule feature is coming soon!'**
+  String get scheduleComingSoon;
+
+  /// No description provided for @emptyGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet'**
+  String get emptyGoalsTitle;
+
+  /// No description provided for @emptyGoalsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start by adding your first goal!'**
+  String get emptyGoalsSubtitle;
+
+  /// No description provided for @goalAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Goal'**
+  String get goalAdd;
+
+  /// No description provided for @goalComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal feature is coming soon!'**
+  String get goalComingSoon;
+
+  /// No description provided for @defaultUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get defaultUser;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out of your account?'**
+  String get signOutConfirmMessage;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcomeTitle;
+
+  /// No description provided for @emailVerificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Verification'**
+  String get emailVerificationTitle;
+
+  /// No description provided for @emailNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Email information is unavailable.'**
+  String get emailNotAvailable;
+
+  /// No description provided for @emailVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address is verified'**
+  String get emailVerified;
+
+  /// No description provided for @emailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address is not verified yet'**
+  String get emailNotVerified;
+
+  /// No description provided for @verificationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification email sent.'**
+  String get verificationSent;
+
+  /// No description provided for @verificationSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send email: {error}'**
+  String verificationSendFailed(Object error);
+
+  /// No description provided for @sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending...'**
+  String get sending;
+
+  /// No description provided for @sendVerificationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Verification Email'**
+  String get sendVerificationEmail;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -151,7 +477,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'es', 'it', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['de', 'en', 'it', 'nl', 'tr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -162,9 +488,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de': return AppLocalizationsDe();
     case 'en': return AppLocalizationsEn();
-    case 'es': return AppLocalizationsEs();
     case 'it': return AppLocalizationsIt();
+    case 'nl': return AppLocalizationsNl();
     case 'tr': return AppLocalizationsTr();
   }
 

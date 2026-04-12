@@ -2,11 +2,11 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'firebase_options.dart';
+import 'l10n/app_localizations.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'services/auth_service.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:intl/intl.dart';
+import 'services/locale_controller.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,52 +19,47 @@ void main() async {
   runApp(const ProgressTrackerApp());
 }
 
-class ProgressTrackerApp extends StatelessWidget {
+class ProgressTrackerApp extends StatefulWidget {
   const ProgressTrackerApp({super.key});
 
   @override
+  State<ProgressTrackerApp> createState() => _ProgressTrackerAppState();
+}
+
+class _ProgressTrackerAppState extends State<ProgressTrackerApp> {
+  final LocaleController _localeController = LocaleController();
+
+  @override
+  void initState() {
+    super.initState();
+    _localeController.loadSavedLocale();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Progress Tracker',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6366F1)),
-        useMaterial3: true,
-        fontFamily: 'Roboto',
+    return AnimatedBuilder(
+      animation: _localeController,
+      builder: (context, _) => MaterialApp(
+        onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6366F1)),
+          useMaterial3: true,
+          fontFamily: 'Roboto',
+        ),
+        locale: _localeController.locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: AuthWrapper(localeController: _localeController),
       ),
-      supportedLocales: const [
-        Locale('en'),
-        Locale('tr'),
-        Locale('it'),
-        Locale('es'),
-      ],
-      // locale: _getDeviceLocale(),
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: const AuthWrapper(),
     );
   }
 }
 
-// Cihaz diline göre locale seçimi fonksiyonu
-Locale getDeviceLocale() {
-  final String systemLocale = Intl.getCurrentLocale();
-  if (systemLocale.startsWith('tr')) {
-    return const Locale('tr');
-  } else if (systemLocale.startsWith('it')) {
-    return const Locale('it');
-  } else if (systemLocale.startsWith('es')) {
-    return const Locale('es');
-  } else {
-    return const Locale('en');
-  }
-}
-
 class AuthWrapper extends StatelessWidget {
-  const AuthWrapper({super.key});
+  const AuthWrapper({super.key, required this.localeController});
+
+  final LocaleController localeController;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +79,7 @@ class AuthWrapper extends StatelessWidget {
 
         // User is logged in
         if (snapshot.hasData) {
-          return const HomeScreen();
+          return HomeScreen(localeController: localeController);
         }
 
         // User is not logged in

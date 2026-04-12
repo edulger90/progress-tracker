@@ -1,4 +1,4 @@
-package com.progresstracker.progress_tracker
+package com.edHelper.progressTracker
 
 import io.flutter.embedding.android.FlutterActivity
 

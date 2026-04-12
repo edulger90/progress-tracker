@@ -1,21 +1,45 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:progress_tracker/l10n/app_localizations.dart';
 import '../services/auth_service.dart';
+import '../services/locale_controller.dart';
+import 'package:http/http.dart' as http;
+import 'schedule_form_screen.dart';
+import 'settings_screen.dart';
+
+Future<void> callBackend() async {
+  try {
+    String? token = await FirebaseAuth.instance.currentUser?.getIdToken();
+    if (token == null) {
+      return;
+    }
+    final response = await http.get(
+      Uri.parse("http://192.168.1.7:8000/secure"),
+      headers: {"Authorization": "Bearer $token"},
+    );
+    debugPrint(response.body);
+  } catch (e) {
+    debugPrint('$e');
+  }
+}
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.localeController});
+
+  final LocaleController localeController;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final AuthService authService = AuthService();
     final User? user = authService.currentUser;
-
+    callBackend();
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F7),
       appBar: AppBar(
-        title: const Text(
-          'Progress Tracker',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          l10n.appTitle,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         backgroundColor: const Color(0xFF6366F1),
@@ -23,8 +47,21 @@ class HomeScreen extends StatelessWidget {
         elevation: 0,
         actions: [
           IconButton(
+            icon: const Icon(Icons.settings_rounded),
+            tooltip: l10n.settings,
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      SettingsScreen(localeController: localeController),
+                ),
+              );
+            },
+          ),
+          IconButton(
             icon: const Icon(Icons.logout_rounded),
-            tooltip: 'Çıkış Yap',
+            tooltip: l10n.logout,
             onPressed: () => _showSignOutDialog(context, authService),
           ),
         ],
@@ -35,26 +72,7 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // User Profile Card
-            _buildProfileCard(user),
-
-            const SizedBox(height: 24),
-
-            // Welcome Section
-            Text(
-              'Hoş geldin, ${user?.displayName?.split(' ').first ?? 'Kullanıcı'}! 👋',
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF1F2937),
-              ),
-            ),
-
-            const SizedBox(height: 8),
-
-            const Text(
-              'Bugün neler başarmak istiyorsun?',
-              style: TextStyle(fontSize: 16, color: Color(0xFF6B7280)),
-            ),
+            _buildProfileCard(context, user),
 
             const SizedBox(height: 24),
 
@@ -64,7 +82,7 @@ class HomeScreen extends StatelessWidget {
                 Expanded(
                   child: _buildStatCard(
                     icon: Icons.flag_rounded,
-                    title: 'Hedefler',
+                    title: l10n.goals,
                     value: '0',
                     color: const Color(0xFF6366F1),
                   ),
@@ -73,7 +91,7 @@ class HomeScreen extends StatelessWidget {
                 Expanded(
                   child: _buildStatCard(
                     icon: Icons.check_circle_rounded,
-                    title: 'Tamamlanan',
+                    title: l10n.completed,
                     value: '0',
                     color: const Color(0xFF10B981),
                   ),
@@ -82,12 +100,36 @@ class HomeScreen extends StatelessWidget {
                 Expanded(
                   child: _buildStatCard(
                     icon: Icons.trending_up_rounded,
-                    title: 'Seri',
-                    value: '0 gün',
+                    title: l10n.streak,
+                    value: l10n.streakDaysZero,
                     color: const Color(0xFFF59E0B),
                   ),
                 ),
               ],
+            ),
+
+            const SizedBox(height: 20),
+
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ScheduleFormScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.schedule_rounded),
+                label: Text(l10n.scheduleAdd),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF0EA5E9),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
             ),
 
             const SizedBox(height: 32),
@@ -104,7 +146,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Henüz bir hedef eklenmemiş',
+                    l10n.emptyGoalsTitle,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
@@ -113,20 +155,18 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'İlk hedefini ekleyerek başla!',
+                    l10n.emptyGoalsSubtitle,
                     style: TextStyle(fontSize: 14, color: Colors.grey.shade400),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton.icon(
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Hedef ekleme özelliği yakında!'),
-                        ),
+                        SnackBar(content: Text(l10n.goalComingSoon)),
                       );
                     },
                     icon: const Icon(Icons.add_rounded),
-                    label: const Text('Hedef Ekle'),
+                    label: Text(l10n.goalAdd),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF6366F1),
                       foregroundColor: Colors.white,
@@ -148,7 +188,8 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProfileCard(User? user) {
+  Widget _buildProfileCard(BuildContext context, User? user) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -189,7 +230,7 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  user?.displayName ?? 'Kullanıcı',
+                  user?.displayName ?? l10n.defaultUser,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -202,33 +243,6 @@ class HomeScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     color: Color(0xFF6B7280),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // Verified Badge
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: const Color(0xFF10B981).withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.verified_rounded,
-                  size: 16,
-                  color: Color(0xFF10B981),
-                ),
-                SizedBox(width: 4),
-                Text(
-                  'Doğrulandı',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF10B981),
                   ),
                 ),
               ],
@@ -285,14 +299,12 @@ class HomeScreen extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Çıkış Yap'),
-        content: const Text(
-          'Hesabınızdan çıkış yapmak istediğinize emin misiniz?',
-        ),
+        title: Text(AppLocalizations.of(context)!.signOutTitle),
+        content: Text(AppLocalizations.of(context)!.signOutConfirmMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('İptal'),
+            child: Text(AppLocalizations.of(context)!.cancel),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -306,7 +318,7 @@ class HomeScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
-            child: const Text('Çıkış Yap'),
+            child: Text(AppLocalizations.of(context)!.logout),
           ),
         ],
       ),
